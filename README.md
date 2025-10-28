@@ -123,3 +123,67 @@ $$\\ \sum\_{p \in N, p \neq q} y\_{pq} = 1 \quad \forall q \in N$$
 
 $$\\ u\_p - u\_q + 1 \leq M \cdot (1 - y\_{pq}) \quad \forall p, q \in {1, \dots, M}, p \neq q$$
 
+4. Solution Results
+
+The solution was successfully executed, yielding optimal results for both stages. All Python scripts and source .csv data files used to generate these results are available in this repository.
+
+Stage 1: Optimal Team Assignment
+
+The model successfully found the minimum cost assignment, balancing flight costs against the $250.00$ opportunity cost for using local teams. The final optimized solution resulted in a Total Deployment Cost of $1,556.00.
+
+The solution clearly demonstrates the cost-saving trade-offs. For example, to service the aircraft at Izmir, the model chose to fly in the team from Bodrum / Milas (Cost: 180.00), as this was cheaper than using the local Izmir team, which would have incurred an opportunity cost of $250.00$.
+
+The final optimal assignments were:
+
+Team from Istanbul (European) -> Aircraft at Istanbul (Sabiha) (cost=54)
+
+Team from Izmir (Adnan Menderes) -> Aircraft at Bodrum (cost=200)
+
+Team from Antalya -> Aircraft at Antalya (cost=250)
+
+Team from Adana -> Aircraft at Kayseri (cost=227)
+
+Team from Bodrum / Milas -> Aircraft at Izmir (cost=180)
+
+Team from Trabzon -> Aircraft at Erzurum (cost=207)
+
+Team from Gaziantep -> Aircraft at Adana (cost=204)
+
+Team from Erzurum -> Aircraft at Trabzon (cost=235)
+
+Total Deployment Cost: 1556
+
+Stage 2: Optimal Inspector Route
+
+Using the 8 airport locations from the Stage 1 solution, the Traveling Salesperson Problem (TSP) model found the shortest possible route for the QA inspector.
+
+The solution starts at the HQ (Istanbul), visits all 8 unique airport locations, and returns to the HQ. The complete, ordered route is saved in stage2_inspector_route.csv and visualized in the interactive map stage2_inspector_route_map.html.
+
+The final optimal route is:
+
+Inspector optimal route (ordered):
+
+0: HQ (41.0082, 28.9784)
+
+5: Izmir (38.4200, 27.1400)
+
+2: Bodrum (37.0400, 27.4300)
+
+3: Antalya (36.9000, 30.7000)
+
+7: Adana (37.0000, 35.3300)
+
+4: Kayseri (38.7300, 35.4900)
+
+6: Erzurum (39.9100, 41.2700)
+
+8: Trabzon (41.0000, 39.7200)
+
+1: Istanbul (Sabiha) (40.9000, 29.3100)
+
+0: HQ (41.0082, 28.9784)
+
+Total inspector distance (km): 2975.6
+
+
+All source data (.csv files) and Python solver scripts (.py) are included in this repository. The scripts are designed to be run in sequence to fully reproduce these findings.
